@@ -1,14 +1,84 @@
-# TensorTonic Solutions
+# From First Principles to a Small LLM
 
-Welcome to my TensorTonic solutions repository!
+**A hands-on AI/ML engineering journey: calculus → automatic differentiation → neural networks → language modeling → transformers → efficient inference.**
 
-Here you'll find my solutions to various machine learning and deep learning problems from [TensorTonic](https://tensortonic.com).
+This repository is both my **automatically synchronized TensorTonic solutions archive** and the home for an independently engineered, tested small GPT-style language model. My goal is to understand—not merely call—the mathematics, training algorithms, software systems, and hardware execution underlying modern deep learning.
 
-## What is TensorTonic?
+> **Status (December 2026):** Early foundations. The first finite-difference exercise is synchronized; the autograd engine, MLP, transformer, and LLM are **planned, not yet implemented**. The TensorTonic profile section below may include exercises from other tracks; it is not the same as capstone completion.
 
-TensorTonic is a platform where you can implement core algorithms of Machine Learning from scratch.
+## Two complementary tracks
 
-This repository contains my personal solutions to these problems, automatically synchronized from the platform.
+| Track | Where | Ownership |
+| --- | --- | --- |
+| **TensorTonic exercises** | `study-plans/` (and any additional folders created by TensorTonic) | **Platform-managed:** retain original paths and content so synchronization keeps working. |
+| **Integrated LLM project** | `src/first_principles_llm/`, `tests/`, `experiments/`, `docs/` | **Manually maintained:** reusable code, independent verification, training and inference experiments. |
+
+**Compatibility contract:** Do not rename, move, or edit auto-synced exercise paths. The section between `<!-- tensortonic:start -->` and `<!-- tensortonic:end -->` is managed by TensorTonic and should not be edited manually. Future sync behavior should be checked after the next solved exercise. This design avoids relying on an unverified automatic integration between exercise files and our model code.
+
+## Build roadmap
+
+| Milestone | Deliverable | Current status |
+| --- | --- | --- |
+| 0. Mathematical foundations | Finite differences, partial derivatives, chain rule, gradient checks | **In progress** |
+| 1. Micrograd | Scalar computational graph, reverse-mode autodiff, gradient accumulation | Planned |
+| 2. Neural network | Dense layers, nonlinearities, loss, gradient descent, trainable MLP | Planned |
+| 3. Language models | Bigram baseline, embeddings, neural next-token prediction | Planned |
+| 4. Transformer | Tokenizer, attention, residuals, normalization, decoder-only GPT | Planned |
+| 5. Training and evaluation | Reproducible datasets, train/validation split, checkpoints, sampling | Planned |
+| 6. Efficient inference | KV cache, quantization, batching, latency and memory benchmarks | Planned |
+| 7. ML systems extensions | Kernel optimization and inference engine case studies | Future |
+
+The scalar autograd engine is a learning system, **not** the intended backend for full LLM training. Later stages will use tensor-based operations while retaining explicit reference implementations and mathematical tests.
+
+## Repository layout
+
+```text
+.
+├── README.md                       # Vision and progress; managed TensorTonic block below
+├── study-plans/                    # Existing TensorTonic-managed solution paths: do not relocate
+├── src/first_principles_llm/       # Independent, integrated implementations
+├── tests/                          # Unit tests and numerical gradient checks
+├── experiments/                    # Training runs, evaluations, benchmarks
+├── docs/
+│   ├── ROADMAP.md                  # Measurable milestones and acceptance criteria
+│   └── CONTRIBUTING.md             # Sync and development workflow
+└── .github/workflows/ci.yml        # Lightweight checks for manually maintained code
+```
+
+Some directories are added as milestones begin; their presence does not imply implementation is complete.
+
+## Learning-to-engineering workflow
+
+1. Study the concept using [Karpathy's Zero to Hero](https://karpathy.ai/zero-to-hero.html) and supporting mathematical material.
+2. Solve the matching [TensorTonic](https://www.tensortonic.com/study-plans/autograd-from-scratch) exercise independently.
+3. Let TensorTonic synchronize the original exercise into `study-plans/`. **Do not overwrite this source of record.**
+4. When appropriate, independently reimplement or refactor the concept into `src/` with a clear API and reusable tests.
+5. Validate against hand-derived examples, finite differences, and trusted libraries where appropriate. Track actual results, not only attempted exercises.
+6. Commit tested changes to the project track, and update milestone documentation.
+
+## Quick start
+
+Python 3.11+ is recommended for the standalone project track.
+
+```bash
+python -m pip install -e ".[dev]"
+python -m pytest
+```
+
+The project track currently contains scaffolding and smoke tests, not a trained model. The TensorTonic exercise archive can be browsed independently.
+
+## Learning resources
+
+- [TensorTonic: Build Micrograd From Scratch](https://www.tensortonic.com/study-plans/autograd-from-scratch)
+- [TensorTonic: Language Modeling From Scratch](https://www.tensortonic.com/study-plans/language-modeling-from-scratch)
+- [Karpathy: Neural Networks — Zero to Hero](https://karpathy.ai/zero-to-hero.html)
+- [Karpathy: micrograd](https://github.com/karpathy/micrograd)
+- [Karpathy: makemore](https://github.com/karpathy/makemore)
+- [Dive into Deep Learning](https://d2l.ai/)
+
+## TensorTonic verified solutions
+
+The following section is **platform-managed** and intentionally preserved. These solved problems cover several learning tracks and are not all LLM milestones.
 
 <!-- tensortonic:start -->
 # Aditya Patra's TensorTonic Solutions
