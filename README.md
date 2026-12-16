@@ -13,7 +13,7 @@ This repository is both my **automatically synchronized TensorTonic solutions ar
 | **TensorTonic exercises** | `study-plans/` (and any additional folders created by TensorTonic) | **Platform-managed:** retain original paths and content so synchronization keeps working. |
 | **Integrated LLM project** | `src/first_principles_llm/`, `tests/`, `experiments/`, `docs/` | **Manually maintained:** reusable code, independent verification, training and inference experiments. |
 
-**Compatibility contract:** Do not rename, move, or edit auto-synced exercise paths. The section between `<!-- tensortonic:start -->` and `<!-- tensortonic:end -->` is managed by TensorTonic and should not be edited manually. Future sync behavior should be checked after the next solved exercise. This design avoids relying on an unverified automatic integration between exercise files and our model code.
+**Compatibility contract:** Do not rename, move, or edit auto-synced exercise paths. The section between the TensorTonic start/end HTML comment markers is managed by TensorTonic and should not be edited manually. Future sync behavior should be checked after the next solved exercise. This design avoids relying on an unverified automatic integration between exercise files and our model code.
 
 ## Build roadmap
 
