@@ -1,23 +1,49 @@
-def trace_reachable_graph(nodes, output_id):
-    """
-    Returns: reachable node IDs and parent-to-child edges in deterministic order
-    """
-    by_id = {}
-    for node in nodes:
-        node_id = node['id']
-        by_id[node_id] = node
-    reachable = set()
-    stack = [output_id]
-    while stack:
-        node_id = stack.pop()
-        if node_id in reachable:
-            continue
-        reachable.add(node_id)
-        stack.extend(reversed(by_id[node_id]['parents']))
-    reachable_ids = [node['id'] for node in nodes if node['id'] in reachable]
+def trace_reachable_graph(nodes: list, output_id: str) -> tuple:
+
+    id_search = {}
+
     edges = []
+
+    reach = set()
+
+    seen = []
+
     for node in nodes:
-        if node['id'] in reachable:
-            for parent_id in node['parents']:
-                edges.append([parent_id, node['id']])
-    return (reachable_ids, edges)
+        if node["id"] not in id_search:
+            id_search[node["id"]] = node
+
+    start = id_search[output_id]
+
+    def dfs(n):
+        if not n:
+            return
+
+        if n["id"] in reach:
+            return
+
+        else:
+            if n["id"] not in reach:
+                reach.add(n["id"])
+
+            for i in range(len(n["parents"])):
+                if n["parents"][i] not in reach:
+                    dfs(id_search[n["parents"][i]])
+
+
+
+    dfs(start)
+
+    for nd in nodes:
+        if nd["id"] in reach:
+            seen.append(nd["id"])
+            for j in range(len(nd["parents"])):
+                edges.append([nd["parents"][j], nd["id"]])
+
+    return (seen, edges)
+
+    
+    
+    """
+    Returns a tuple of reachable ID and parent-to-child edge lists.
+    """
+    pass
